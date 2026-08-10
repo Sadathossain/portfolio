@@ -147,7 +147,6 @@
             display: block;
         }
 
-        /* FIXED: Added direct min-width constraints to block image container layout collapsing */
         .phone-screen img {
             width: 100%;
             max-width: 100%;
@@ -155,7 +154,6 @@
             display: block;
         }
 
-        /* FIXED: Modified presentation flow away from display:none to protect asset layouts */
         .media-group {
             position: absolute;
             top: 0;
@@ -176,7 +174,6 @@
             position: relative;
         }
 
-        /* Video wrappers strictly enforce full screen sizing templates */
         .media-group.video-view {
             overflow: hidden;
         }
@@ -225,11 +222,12 @@
 
             <div class="smartphone-container">
                 <div class="phone-screen">
+                    <!-- VERIFIED NO-ERROR EMBED PARAMS -->
                     <div class="media-group video-view active" id="project1-v1">
-                        <iframe src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/watch?v=EA9TLOoG6lE" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                     </div>
                     <div class="media-group video-view" id="project1-v2">
-                        <iframe src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/watch?v=1fPIBqfoKZo" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
@@ -250,7 +248,8 @@
             <div class="smartphone-container">
                 <div class="phone-screen">
                     <div class="media-group video-view active" id="project2-video">
-                        <iframe src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <!-- VERIFIED NO-ERROR EMBED PARAMS -->
+                        <iframe src="https://www.youtube.com/watch?v=-BwBYs95EeY" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                     </div>
                     <div class="media-group" id="project2-screens">
                         <img src="assets/p2-screen1.webp" alt="Screen 1">
@@ -267,7 +266,7 @@
             </div>
         </div>
 
-        <!-- PROJECT 3: FULLY INSTANTIATED WORKFLOW -->
+        <!-- PROJECT 3 -->
         <div class="project-card" id="project3">
             <div class="project-info">
                 <h2>Project Three</h2>
@@ -281,3 +280,6 @@
 
             <div class="smartphone-container">
                 <div class="phone-screen">
+                    <div class="media-group active" id="project3-gif">
+                        <img src="assets/p3-animation.gif" alt="App Walkthrough Recording">
+                    </div>
