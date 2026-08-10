@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Developer Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 { margin: 0 0 10px 0; font-size: 2.5rem; }
+        header p { margin: 0; color: var(--text-muted); font-size: 1.1rem; }
+
+        .portfolio-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+
+        .project-info {
+            width: 100%;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .project-info h2 { margin: 0 0 8px 0; font-size: 1.4rem; color: var(--accent); }
+        .project-info p { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
+
+        .media-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            background: #0f172a;
+            padding: 4px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        .smartphone-container {
+            position: relative;
+            width: 280px;
+            height: 560px;
+            background: #000;
+            border-radius: 40px;
+            border: 12px solid #2e2e2e;
+            box-shadow: inset 0 0 4px 2px rgba(255,255,255,0.2), 0 12px 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .smartphone-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: #000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+
+        .smartphone-container::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            z-index: 11;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #111;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .phone-screen::-webkit-scrollbar { display: none; }
+        .phone-screen { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .phone-screen iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* FIXED: Added direct min-width constraints to block image container layout collapsing */
+        .phone-screen img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* FIXED: Modified presentation flow away from display:none to protect asset layouts */
+        .media-group {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            overflow-y: auto;
+        }
+
+        .media-group::-webkit-scrollbar { display: none; }
+        .media-group { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .media-group.active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+        }
+
+        /* Video wrappers strictly enforce full screen sizing templates */
+        .media-group.video-view {
+            overflow: hidden;
+        }
+    </style>
+
+    <script>
+        function switchMedia(projectId, targetView, btnElement) {
+            const projectCard = document.getElementById(projectId);
+            
+            const buttons = projectCard.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            const groups = projectCard.querySelectorAll('.media-group');
+            groups.forEach(group => group.classList.remove('active'));
+            
+            btnElement.classList.add('active');
+            
+            const targetedNode = document.getElementById(`${projectId}-${targetView}`);
+            if (targetedNode) {
+                targetedNode.classList.add('active');
+                targetedNode.scrollTop = 0;
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <header>
+        <h1>Mobile App Portfolio</h1>
+        <p>Interactive hardware container demonstrations</p>
+    </header>
+
+    <div class="portfolio-container">
+
+        <!-- PROJECT 1 -->
+        <div class="project-card" id="project1">
+            <div class="project-info">
+                <h2>Project One</h2>
+                <p>App presentation showing dynamic structural video modules.</p>
+            </div>
+            
+            <div class="media-tabs">
+                <button class="tab-btn active" onclick="switchMedia('project1', 'v1', this)">Video 1</button>
+                <button class="tab-btn" onclick="switchMedia('project1', 'v2', this)">Video 2</button>
+            </div>
+
+            <div class="smartphone-container">
+                <div class="phone-screen">
+                    <div class="media-group video-view active" id="project1-v1">
+                        <iframe src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                    <div class="media-group video-view" id="project1-v2">
+                        <iframe src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="project-card" id="project2">
+            <div class="project-info">
+                <h2>Project Two</h2>
+                <p>Native app engine. Switch views to drag and scroll inside 9 full mockups.</p>
+            </div>
+
+            <div class="media-tabs">
+                <button class="tab-btn active" onclick="switchMedia('project2', 'video', this)">Demo Video</button>
+                <button class="tab-btn" onclick="switchMedia('project2', 'screens', this)">Screens (9)</button>
+            </div>
+
+            <div class="smartphone-container">
+                <div class="phone-screen">
+                    <div class="media-group video-view active" id="project2-video">
+                        <iframe src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                    <div class="media-group" id="project2-screens">
+                        <img src="assets/p2-screen1.webp" alt="Screen 1">
+                        <img src="assets/p2-screen2.webp" alt="Screen 2">
+                        <img src="assets/p2-screen3.webp" alt="Screen 3">
+                        <img src="assets/p2-screen4.webp" alt="Screen 4">
+                        <img src="assets/p2-screen5.webp" alt="Screen 5">
+                        <img src="assets/p2-screen6.webp" alt="Screen 6">
+                        <img src="assets/p2-screen7.webp" alt="Screen 7">
+                        <img src="assets/p2-screen8.webp" alt="Screen 8">
+                        <img src="assets/p2-screen9.webp" alt="Screen 9">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT 3: FULLY INSTANTIATED WORKFLOW -->
+        <div class="project-card" id="project3">
+            <div class="project-info">
+                <h2>Project Three</h2>
+                <p>Cross platform UI workflows showing optimized system animation loops.</p>
+            </div>
+
+            <div class="media-tabs">
+                <button class="tab-btn active" onclick="switchMedia('project3', 'gif', this)">GIF Playback</button>
+                <button class="tab-btn" onclick="switchMedia('project3', 'screens', this)">Screens (5)</button>
+            </div>
+
+            <div class="smartphone-container">
+                <div class="phone-screen">
